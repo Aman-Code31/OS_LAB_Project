@@ -1,0 +1,5 @@
+process,request,decision,reason
+P1,"[1, 0, 2]",GRANTED,granted: resulting state is safe
+P4,"[3, 3, 0]",DENIED,denied: granting would lead to an UNSAFE state
+P2,"[6, 0, 0]",DENIED,denied: resources not available - process must wait
+P0,"[8, 0, 0]",DENIED,denied: request exceeds the process's declared maximum claim

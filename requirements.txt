@@ -1,0 +1,2 @@
+matplotlib>=3.5   # charts (optional - text output works without it)
+Pillow>=9.0       # only for tools/make_screenshots.py

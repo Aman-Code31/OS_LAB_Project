@@ -1,0 +1,257 @@
+$ printf '<scripted answers>' | python3 main.py menu
+
+============================================================
+  OSim - Operating System Resource Management Simulator
+============================================================
+
+=== MAIN MENU ===
+  1) CPU scheduling
+  2) Memory management
+  3) Deadlock handling
+  4) Storage / disk scheduling
+  5) Run FULL analysis (tables + charts + report)
+  6) Live system snapshot (Bash)
+  7) Activity-log summary (Bash)
+  0) Exit
+Select> 1
+
+=== CPU Scheduling ===
+  1) Compare ALL algorithms on sample data
+  2) Run ONE algorithm on sample data
+  3) Enter processes manually
+  4) Use LIVE processes from this machine (Bash)
+  0) Back
+Select> 2
+Time quantum for Round Robin [4]: 0
+  ! time quantum: 0 is below the minimum 1 - please try again
+Time quantum for Round Robin [4]: 3
+Algorithm (fcfs/sjf/srtf/priority/priority-p/rr): xyz
+  ! unknown algorithm 'xyz' (choose from fcfs, sjf, srtf, priority, priority-p, rr) - please try again
+Algorithm (fcfs/sjf/srtf/priority/priority-p/rr): srtf
+== SRTF ==
++-----+-----+-------+-----+-------+------+-------+------+------+
+| PID | Arr | Burst | Pri | Start | Done | TAT   | WT   | RT   |
++-----+-----+-------+-----+-------+------+-------+------+------+
+| P1  | 0   | 8     | 3   | 0     | 19   | 19    | 11   | 0    |
+| P2  | 1   | 4     | 1   | 1     | 5    | 4     | 0    | 0    |
+| P3  | 2   | 9     | 4   | 19    | 31   | 29    | 20   | 17   |
+| P4  | 3   | 5     | 2   | 5     | 12   | 9     | 4    | 2    |
+| P5  | 6   | 2     | 5   | 6     | 8    | 2     | 0    | 0    |
+| P6  | 20  | 3     | 1   | 20    | 23   | 3     | 0    | 0    |
+| AVG |     |       |     |       |      | 11.00 | 5.83 | 3.17 |
++-----+-----+-------+-----+-------+------+-------+------+------+
+Gantt chart:
+|  P1 |  P2 |  P4 |  P5 |  P4 |  P1 |  P3 |  P6 |  P3 |
+0     1     5     6     8     12    19    20    23    31
+CPU utilisation 100.0% | throughput 0.194/unit | context switches 8
+
+== Comparison summary ==
++-----------+--------+---------+--------+----------+------------+--------+
+| Algorithm | Avg WT | Avg TAT | Avg RT | CPU util | Throughput | Ctx sw |
++-----------+--------+---------+--------+----------+------------+--------+
+| SRTF      | 5.83   | 11.00   | 3.17   | 100.0%   | 0.194      | 8      |
++-----------+--------+---------+--------+----------+------------+--------+
+
+=== CPU Scheduling ===
+  1) Compare ALL algorithms on sample data
+  2) Run ONE algorithm on sample data
+  3) Enter processes manually
+  4) Use LIVE processes from this machine (Bash)
+  0) Back
+Select> 0
+
+=== MAIN MENU ===
+  1) CPU scheduling
+  2) Memory management
+  3) Deadlock handling
+  4) Storage / disk scheduling
+  5) Run FULL analysis (tables + charts + report)
+  6) Live system snapshot (Bash)
+  7) Activity-log summary (Bash)
+  0) Exit
+Select> 2
+
+=== Memory Management ===
+  1) Page replacement - compare FIFO/LRU/OPT/Clock (sample)
+  2) Page replacement - enter my own reference string
+  3) Belady's anomaly demonstration
+  4) Partition allocation - first/best/worst/next fit
+  0) Back
+Select> 3
+== Belady's anomaly demonstration ==
++--------+-------------+------------+----------------------------------------+
+| Frames | FIFO faults | LRU faults | Note                                   |
++--------+-------------+------------+----------------------------------------+
+| 1      | 12          | 12         |                                        |
+| 2      | 12          | 12         |                                        |
+| 3      | 9           | 10         |                                        |
+| 4      | 10          | 8          | <-- ANOMALY (more frames, more faults) |
+| 5      | 5           | 5          |                                        |
+| 6      | 5           | 5          |                                        |
+| 7      | 5           | 5          |                                        |
++--------+-------------+------------+----------------------------------------+
+
+=== Memory Management ===
+  1) Page replacement - compare FIFO/LRU/OPT/Clock (sample)
+  2) Page replacement - enter my own reference string
+  3) Belady's anomaly demonstration
+  4) Partition allocation - first/best/worst/next fit
+  0) Back
+Select> 0
+
+=== MAIN MENU ===
+  1) CPU scheduling
+  2) Memory management
+  3) Deadlock handling
+  4) Storage / disk scheduling
+  5) Run FULL analysis (tables + charts + report)
+  6) Live system snapshot (Bash)
+  7) Activity-log summary (Bash)
+  0) Exit
+Select> 3
+
+=== Deadlock Handling ===
+  1) Banker's safety check + sample requests
+  2) Make my own resource request
+  3) Deadlock detection scenarios
+  0) Back
+Select> 2
+Processes: P0, P1, P2, P3, P4 | available: [3, 3, 2]
+Process id: P9
+  ! unknown process 'P9' (choose from P0, P1, P2, P3, P4) - please try again
+Process id: P1
+Request vector (3 numbers): 1 0
+  ! request: expected 3 values, got 2 - please try again
+Request vector (3 numbers): 1 0 2
+Resources ['A', 'B', 'C']  Available=[3, 3, 2]
++---------+------------+-------+-------+
+| Process | Allocation | Max   | Need  |
++---------+------------+-------+-------+
+| P0      | 0 1 0      | 7 5 3 | 7 4 3 |
+| P1      | 2 0 0      | 3 2 2 | 1 2 2 |
+| P2      | 3 0 2      | 9 0 2 | 6 0 0 |
+| P3      | 2 1 1      | 2 2 2 | 0 1 1 |
+| P4      | 0 0 2      | 4 3 3 | 4 3 1 |
++---------+------------+-------+-------+
+  step 1: P1 need=[1, 2, 2] <= work=[3, 3, 2] -> finishes, work becomes [5, 3, 2]
+  step 2: P3 need=[0, 1, 1] <= work=[5, 3, 2] -> finishes, work becomes [7, 4, 3]
+  step 3: P4 need=[4, 3, 1] <= work=[7, 4, 3] -> finishes, work becomes [7, 4, 5]
+  step 4: P0 need=[7, 4, 3] <= work=[7, 4, 5] -> finishes, work becomes [7, 5, 5]
+  step 5: P2 need=[6, 0, 0] <= work=[7, 5, 5] -> finishes, work becomes [10, 5, 7]
+RESULT: SAFE  sequence <P1, P3, P4, P0, P2>
+
+Request P1 [1, 0, 2]: GRANTED - granted: resulting state is safe
+  safe sequence after grant: <P1, P3, P4, P0, P2>
+
+=== Deadlock Handling ===
+  1) Banker's safety check + sample requests
+  2) Make my own resource request
+  3) Deadlock detection scenarios
+  0) Back
+Select> 0
+
+=== MAIN MENU ===
+  1) CPU scheduling
+  2) Memory management
+  3) Deadlock handling
+  4) Storage / disk scheduling
+  5) Run FULL analysis (tables + charts + report)
+  6) Live system snapshot (Bash)
+  7) Activity-log summary (Bash)
+  0) Exit
+Select> 4
+
+=== Storage / Disk Scheduling ===
+  1) Compare ALL algorithms on sample queue
+  2) Enter my own queue
+  0) Back
+Select> 1
+== FCFS ==
+Path: 53 -> 98 -> 183 -> 37 -> 122 -> 14 -> 124 -> 65 -> 67
+Total head movement = 640 cylinders | avg seek per request = 80.00
+
+== SSTF ==
+Path: 53 -> 65 -> 67 -> 37 -> 14 -> 98 -> 122 -> 124 -> 183
+Total head movement = 236 cylinders | avg seek per request = 29.50
+
+== SCAN ==
+Path: 53 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 199 -> 37 -> 14
+Total head movement = 331 cylinders | avg seek per request = 41.38
+
+== C-SCAN ==
+Path: 53 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 199 -> 0 -> 14 -> 37
+Total head movement = 382 cylinders | avg seek per request = 47.75
+
+== LOOK ==
+Path: 53 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 37 -> 14
+Total head movement = 299 cylinders | avg seek per request = 37.38
+
+== C-LOOK ==
+Path: 53 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183 -> 14 -> 37
+Total head movement = 322 cylinders | avg seek per request = 40.25
+
+== Disk scheduling summary (head=53, size=200, dir=up) ==
++-----------+----------------+----------+
+| Algorithm | Total movement | Avg seek |
++-----------+----------------+----------+
+| FCFS      | 640            | 80.00    |
+| SSTF      | 236            | 29.50    |
+| SCAN      | 331            | 41.38    |
+| C-SCAN    | 382            | 47.75    |
+| LOOK      | 299            | 37.38    |
+| C-LOOK    | 322            | 40.25    |
++-----------+----------------+----------+
+
+=== Storage / Disk Scheduling ===
+  1) Compare ALL algorithms on sample queue
+  2) Enter my own queue
+  0) Back
+Select> 0
+
+=== MAIN MENU ===
+  1) CPU scheduling
+  2) Memory management
+  3) Deadlock handling
+  4) Storage / disk scheduling
+  5) Run FULL analysis (tables + charts + report)
+  6) Live system snapshot (Bash)
+  7) Activity-log summary (Bash)
+  0) Exit
+Select> 7
+=== OSim activity log summary: /home/claude/osim_project/outputs/logs/osim.log ===
+Total entries : 162
+
+--- entries by level ---
+  INFO     150
+  WARNING  12
+
+--- entries by module ---
+  osim.analysis      2
+  osim.app           9
+  osim.deadlock      16
+  osim.main          25
+  osim.memory        16
+  osim.reporting     23
+  osim.scheduler     41
+  osim.storage       30
+
+--- last 5 warnings/errors ---
+  2026-11-13 04:25:33,483 | WARNING | osim.main | ValidationError: frames: 100 exceeds the maximum 64
+  2026-11-13 04:25:33,903 | WARNING | osim.app | invalid console input '0': time quantum: 0 is below the minimum 1
+  2026-11-13 04:25:33,903 | WARNING | osim.app | invalid console input 'xyz': unknown algorithm 'xyz' (choose from fcfs, sjf, srtf, priority, priority-p, rr)
+  2026-11-13 04:25:33,904 | WARNING | osim.app | invalid console input 'P9': unknown process 'P9' (choose from P0, P1, P2, P3, P4)
+  2026-11-13 04:25:33,904 | WARNING | osim.app | invalid console input '1 0': request: expected 3 values, got 2
+
+
+=== MAIN MENU ===
+  1) CPU scheduling
+  2) Memory management
+  3) Deadlock handling
+  4) Storage / disk scheduling
+  5) Run FULL analysis (tables + charts + report)
+  6) Live system snapshot (Bash)
+  7) Activity-log summary (Bash)
+  0) Exit
+Select> 0
+Goodbye!
+[exit code: 0]

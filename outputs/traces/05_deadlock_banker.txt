@@ -1,0 +1,27 @@
+$ python3 main.py deadlock --mode banker
+Resources ['A', 'B', 'C']  Available=[3, 3, 2]
++---------+------------+-------+-------+
+| Process | Allocation | Max   | Need  |
++---------+------------+-------+-------+
+| P0      | 0 1 0      | 7 5 3 | 7 4 3 |
+| P1      | 2 0 0      | 3 2 2 | 1 2 2 |
+| P2      | 3 0 2      | 9 0 2 | 6 0 0 |
+| P3      | 2 1 1      | 2 2 2 | 0 1 1 |
+| P4      | 0 0 2      | 4 3 3 | 4 3 1 |
++---------+------------+-------+-------+
+  step 1: P1 need=[1, 2, 2] <= work=[3, 3, 2] -> finishes, work becomes [5, 3, 2]
+  step 2: P3 need=[0, 1, 1] <= work=[5, 3, 2] -> finishes, work becomes [7, 4, 3]
+  step 3: P4 need=[4, 3, 1] <= work=[7, 4, 3] -> finishes, work becomes [7, 4, 5]
+  step 4: P0 need=[7, 4, 3] <= work=[7, 4, 5] -> finishes, work becomes [7, 5, 5]
+  step 5: P2 need=[6, 0, 0] <= work=[7, 5, 5] -> finishes, work becomes [10, 5, 7]
+RESULT: SAFE  sequence <P1, P3, P4, P0, P2>
+
+Request P1 [1, 0, 2]: GRANTED - granted: resulting state is safe
+  safe sequence after grant: <P1, P3, P4, P0, P2>
+
+Request P4 [3, 3, 0]: DENIED - denied: granting would lead to an UNSAFE state
+
+Request P2 [6, 0, 0]: DENIED - denied: resources not available - process must wait
+
+Request P0 [8, 0, 0]: DENIED - denied: request exceeds the process's declared maximum claim
+[exit code: 0]

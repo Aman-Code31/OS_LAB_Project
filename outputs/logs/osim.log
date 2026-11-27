@@ -1,0 +1,198 @@
+2026-11-13 04:25:25,433 | INFO    | osim.main | command: schedule --algo all
+2026-11-13 04:25:25,434 | INFO    | osim.scheduler | FCFS: 6 processes, avgWT=10.50 avgTAT=15.67
+2026-11-13 04:25:25,434 | INFO    | osim.scheduler | SJF: 6 processes, avgWT=7.83 avgTAT=13.00
+2026-11-13 04:25:25,434 | INFO    | osim.scheduler | SRTF: 6 processes, avgWT=5.83 avgTAT=11.00
+2026-11-13 04:25:25,434 | INFO    | osim.scheduler | Priority-NP: 6 processes, avgWT=10.00 avgTAT=15.17
+2026-11-13 04:25:25,434 | INFO    | osim.scheduler | Priority-P: 6 processes, avgWT=8.67 avgTAT=13.83
+2026-11-13 04:25:25,434 | INFO    | osim.scheduler | RR(q=4): 6 processes, avgWT=12.50 avgTAT=17.67
+2026-11-13 04:25:25,920 | INFO    | osim.main | command: memory --mode pages --frames 3
+2026-11-13 04:25:25,921 | INFO    | osim.memory | FIFO frames=3 refs=20 faults=15
+2026-11-13 04:25:25,921 | INFO    | osim.memory | LRU frames=3 refs=20 faults=12
+2026-11-13 04:25:25,921 | INFO    | osim.memory | OPT frames=3 refs=20 faults=9
+2026-11-13 04:25:25,921 | INFO    | osim.memory | Clock frames=3 refs=20 faults=14
+2026-11-13 04:25:26,330 | INFO    | osim.main | command: memory --mode belady
+2026-11-13 04:25:26,711 | INFO    | osim.main | command: memory --mode alloc
+2026-11-13 04:25:26,711 | INFO    | osim.memory | First-fit: 3/4 processes placed, internal frag=559
+2026-11-13 04:25:26,711 | INFO    | osim.memory | Best-fit: 4/4 processes placed, internal frag=433
+2026-11-13 04:25:26,711 | INFO    | osim.memory | Worst-fit: 3/4 processes placed, internal frag=659
+2026-11-13 04:25:26,711 | INFO    | osim.memory | Next-fit: 3/4 processes placed, internal frag=559
+2026-11-13 04:25:27,129 | INFO    | osim.main | command: deadlock --mode banker
+2026-11-13 04:25:27,129 | INFO    | osim.deadlock | safety check: SAFE sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-13 04:25:27,130 | INFO    | osim.deadlock | request P1 [1, 0, 2] -> GRANTED
+2026-11-13 04:25:27,130 | INFO    | osim.deadlock | request P4 [3, 3, 0] -> DENIED
+2026-11-13 04:25:27,130 | INFO    | osim.deadlock | request P2 [6, 0, 0] -> DENIED
+2026-11-13 04:25:27,130 | INFO    | osim.deadlock | request P0 [8, 0, 0] -> DENIED
+2026-11-13 04:25:27,573 | INFO    | osim.main | command: deadlock --mode detect
+2026-11-13 04:25:27,574 | INFO    | osim.deadlock | deadlock detection: no deadlock
+2026-11-13 04:25:27,574 | INFO    | osim.deadlock | deadlock detection: DEADLOCK ['P1', 'P2', 'P3', 'P4']
+2026-11-13 04:25:27,993 | INFO    | osim.main | command: disk --algo all
+2026-11-13 04:25:27,993 | INFO    | osim.storage | FCFS head=53 requests=8 movement=640
+2026-11-13 04:25:27,993 | INFO    | osim.storage | SSTF head=53 requests=8 movement=236
+2026-11-13 04:25:27,993 | INFO    | osim.storage | SCAN head=53 requests=8 movement=331
+2026-11-13 04:25:27,993 | INFO    | osim.storage | C-SCAN head=53 requests=8 movement=382
+2026-11-13 04:25:27,993 | INFO    | osim.storage | LOOK head=53 requests=8 movement=299
+2026-11-13 04:25:27,993 | INFO    | osim.storage | C-LOOK head=53 requests=8 movement=322
+2026-11-13 04:25:28,396 | INFO    | osim.main | command: analyze
+2026-11-13 04:25:28,396 | INFO    | osim.analysis | full analysis started (data=/home/claude/osim_project/data out=/home/claude/osim_project/outputs)
+2026-11-13 04:25:28,396 | INFO    | osim.scheduler | FCFS: 6 processes, avgWT=10.50 avgTAT=15.67
+2026-11-13 04:25:28,396 | INFO    | osim.scheduler | SJF: 6 processes, avgWT=7.83 avgTAT=13.00
+2026-11-13 04:25:28,396 | INFO    | osim.scheduler | SRTF: 6 processes, avgWT=5.83 avgTAT=11.00
+2026-11-13 04:25:28,396 | INFO    | osim.scheduler | Priority-NP: 6 processes, avgWT=10.00 avgTAT=15.17
+2026-11-13 04:25:28,396 | INFO    | osim.scheduler | Priority-P: 6 processes, avgWT=8.67 avgTAT=13.83
+2026-11-13 04:25:28,396 | INFO    | osim.scheduler | RR(q=4): 6 processes, avgWT=12.50 avgTAT=17.67
+2026-11-13 04:25:28,397 | INFO    | osim.reporting | wrote /home/claude/osim_project/outputs/reports/scheduling_textbook_mix.csv
+2026-11-13 04:25:28,397 | INFO    | osim.scheduler | FCFS: 9 processes, avgWT=50.00 avgTAT=58.33
+2026-11-13 04:25:28,397 | INFO    | osim.scheduler | SJF: 9 processes, avgWT=48.67 avgTAT=57.00
+2026-11-13 04:25:28,397 | INFO    | osim.scheduler | SRTF: 9 processes, avgWT=8.11 avgTAT=16.44
+2026-11-13 04:25:28,397 | INFO    | osim.scheduler | Priority-NP: 9 processes, avgWT=50.89 avgTAT=59.22
+2026-11-13 04:25:28,397 | INFO    | osim.scheduler | Priority-P: 9 processes, avgWT=10.11 avgTAT=18.44
+2026-11-13 04:25:28,397 | INFO    | osim.scheduler | RR(q=4): 9 processes, avgWT=13.67 avgTAT=22.00
+2026-11-13 04:25:28,398 | INFO    | osim.reporting | wrote /home/claude/osim_project/outputs/reports/scheduling_convoy_effect.csv
+2026-11-13 04:25:28,398 | INFO    | osim.scheduler | FCFS: 20 processes, avgWT=42.80 avgTAT=49.35
+2026-11-13 04:25:28,398 | INFO    | osim.scheduler | SJF: 20 processes, avgWT=29.45 avgTAT=36.00
+2026-11-13 04:25:28,398 | INFO    | osim.scheduler | SRTF: 20 processes, avgWT=27.40 avgTAT=33.95
+2026-11-13 04:25:28,398 | INFO    | osim.scheduler | Priority-NP: 20 processes, avgWT=42.30 avgTAT=48.85
+2026-11-13 04:25:28,399 | INFO    | osim.scheduler | Priority-P: 20 processes, avgWT=42.35 avgTAT=48.90
+2026-11-13 04:25:28,399 | INFO    | osim.scheduler | RR(q=4): 20 processes, avgWT=52.45 avgTAT=59.00
+2026-11-13 04:25:28,399 | INFO    | osim.reporting | wrote /home/claude/osim_project/outputs/reports/scheduling_random_20.csv
+2026-11-13 04:25:28,546 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/sched_avg_waiting.png
+2026-11-13 04:25:28,658 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/sched_avg_turnaround.png
+2026-11-13 04:25:28,758 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/sched_avg_response.png
+2026-11-13 04:25:28,758 | INFO    | osim.scheduler | FCFS: 6 processes, avgWT=10.50 avgTAT=15.67
+2026-11-13 04:25:28,758 | INFO    | osim.scheduler | SJF: 6 processes, avgWT=7.83 avgTAT=13.00
+2026-11-13 04:25:28,758 | INFO    | osim.scheduler | SRTF: 6 processes, avgWT=5.83 avgTAT=11.00
+2026-11-13 04:25:28,758 | INFO    | osim.scheduler | Priority-NP: 6 processes, avgWT=10.00 avgTAT=15.17
+2026-11-13 04:25:28,758 | INFO    | osim.scheduler | Priority-P: 6 processes, avgWT=8.67 avgTAT=13.83
+2026-11-13 04:25:28,758 | INFO    | osim.scheduler | RR(q=4): 6 processes, avgWT=12.50 avgTAT=17.67
+2026-11-13 04:25:28,955 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/sched_gantt_textbook.png
+2026-11-13 04:25:28,955 | INFO    | osim.scheduler | RR(q=1): 20 processes, avgWT=55.55 avgTAT=62.10
+2026-11-13 04:25:28,955 | INFO    | osim.scheduler | RR(q=2): 20 processes, avgWT=54.15 avgTAT=60.70
+2026-11-13 04:25:28,955 | INFO    | osim.scheduler | RR(q=3): 20 processes, avgWT=53.35 avgTAT=59.90
+2026-11-13 04:25:28,955 | INFO    | osim.scheduler | RR(q=4): 20 processes, avgWT=52.45 avgTAT=59.00
+2026-11-13 04:25:28,955 | INFO    | osim.scheduler | RR(q=5): 20 processes, avgWT=47.35 avgTAT=53.90
+2026-11-13 04:25:28,955 | INFO    | osim.scheduler | RR(q=6): 20 processes, avgWT=47.10 avgTAT=53.65
+2026-11-13 04:25:28,955 | INFO    | osim.scheduler | RR(q=7): 20 processes, avgWT=47.10 avgTAT=53.65
+2026-11-13 04:25:28,956 | INFO    | osim.scheduler | RR(q=8): 20 processes, avgWT=46.65 avgTAT=53.20
+2026-11-13 04:25:28,956 | INFO    | osim.scheduler | RR(q=9): 20 processes, avgWT=48.65 avgTAT=55.20
+2026-11-13 04:25:28,956 | INFO    | osim.scheduler | RR(q=10): 20 processes, avgWT=49.25 avgTAT=55.80
+2026-11-13 04:25:29,037 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/sched_rr_quantum_time.png
+2026-11-13 04:25:29,106 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/sched_rr_quantum_switches.png
+2026-11-13 04:25:29,107 | INFO    | osim.reporting | wrote /home/claude/osim_project/outputs/reports/pagefaults_textbook.csv
+2026-11-13 04:25:29,216 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/mem_faults_textbook.png
+2026-11-13 04:25:29,222 | INFO    | osim.reporting | wrote /home/claude/osim_project/outputs/reports/pagefaults_uniform_random.csv
+2026-11-13 04:25:29,316 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/mem_faults_uniform_random.png
+2026-11-13 04:25:29,319 | INFO    | osim.reporting | wrote /home/claude/osim_project/outputs/reports/pagefaults_high_locality.csv
+2026-11-13 04:25:29,397 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/mem_faults_high_locality.png
+2026-11-13 04:25:29,477 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/mem_belady.png
+2026-11-13 04:25:29,477 | INFO    | osim.memory | First-fit: 3/4 processes placed, internal frag=559
+2026-11-13 04:25:29,477 | INFO    | osim.memory | Best-fit: 4/4 processes placed, internal frag=433
+2026-11-13 04:25:29,477 | INFO    | osim.memory | Worst-fit: 3/4 processes placed, internal frag=659
+2026-11-13 04:25:29,477 | INFO    | osim.memory | Next-fit: 3/4 processes placed, internal frag=559
+2026-11-13 04:25:29,478 | INFO    | osim.memory | First-fit: 7/8 processes placed, internal frag=740
+2026-11-13 04:25:29,478 | INFO    | osim.memory | Best-fit: 8/8 processes placed, internal frag=320
+2026-11-13 04:25:29,478 | INFO    | osim.memory | Worst-fit: 5/8 processes placed, internal frag=1090
+2026-11-13 04:25:29,478 | INFO    | osim.memory | Next-fit: 6/8 processes placed, internal frag=900
+2026-11-13 04:25:29,563 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/mem_alloc_utilization.png
+2026-11-13 04:25:29,564 | INFO    | osim.deadlock | safety check: SAFE sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-13 04:25:29,564 | INFO    | osim.deadlock | request P1 [1, 0, 2] -> GRANTED
+2026-11-13 04:25:29,564 | INFO    | osim.deadlock | request P4 [3, 3, 0] -> DENIED
+2026-11-13 04:25:29,564 | INFO    | osim.deadlock | request P2 [6, 0, 0] -> DENIED
+2026-11-13 04:25:29,564 | INFO    | osim.deadlock | request P0 [8, 0, 0] -> DENIED
+2026-11-13 04:25:29,564 | INFO    | osim.deadlock | deadlock detection: no deadlock
+2026-11-13 04:25:29,564 | INFO    | osim.deadlock | deadlock detection: DEADLOCK ['P1', 'P2', 'P3', 'P4']
+2026-11-13 04:25:29,565 | INFO    | osim.reporting | wrote /home/claude/osim_project/outputs/reports/deadlock_requests.csv
+2026-11-13 04:25:29,565 | INFO    | osim.storage | FCFS head=53 requests=8 movement=640
+2026-11-13 04:25:29,565 | INFO    | osim.storage | SSTF head=53 requests=8 movement=236
+2026-11-13 04:25:29,565 | INFO    | osim.storage | SCAN head=53 requests=8 movement=331
+2026-11-13 04:25:29,565 | INFO    | osim.storage | C-SCAN head=53 requests=8 movement=382
+2026-11-13 04:25:29,565 | INFO    | osim.storage | LOOK head=53 requests=8 movement=299
+2026-11-13 04:25:29,565 | INFO    | osim.storage | C-LOOK head=53 requests=8 movement=322
+2026-11-13 04:25:29,566 | INFO    | osim.reporting | wrote /home/claude/osim_project/outputs/reports/disk_textbook.csv
+2026-11-13 04:25:29,952 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/disk_paths_textbook.png
+2026-11-13 04:25:29,952 | INFO    | osim.storage | FCFS head=100 requests=50 movement=3101
+2026-11-13 04:25:29,952 | INFO    | osim.storage | SSTF head=100 requests=50 movement=295
+2026-11-13 04:25:29,952 | INFO    | osim.storage | SCAN head=100 requests=50 movement=295
+2026-11-13 04:25:29,952 | INFO    | osim.storage | C-SCAN head=100 requests=50 movement=381
+2026-11-13 04:25:29,952 | INFO    | osim.storage | LOOK head=100 requests=50 movement=295
+2026-11-13 04:25:29,952 | INFO    | osim.storage | C-LOOK head=100 requests=50 movement=375
+2026-11-13 04:25:29,953 | INFO    | osim.reporting | wrote /home/claude/osim_project/outputs/reports/disk_random_50.csv
+2026-11-13 04:25:29,953 | INFO    | osim.storage | FCFS head=100 requests=50 movement=1250
+2026-11-13 04:25:29,954 | INFO    | osim.storage | SSTF head=100 requests=50 movement=249
+2026-11-13 04:25:29,954 | INFO    | osim.storage | SCAN head=100 requests=50 movement=285
+2026-11-13 04:25:29,954 | INFO    | osim.storage | C-SCAN head=100 requests=50 movement=396
+2026-11-13 04:25:29,954 | INFO    | osim.storage | LOOK head=100 requests=50 movement=249
+2026-11-13 04:25:29,954 | INFO    | osim.storage | C-LOOK head=100 requests=50 movement=334
+2026-11-13 04:25:29,954 | INFO    | osim.reporting | wrote /home/claude/osim_project/outputs/reports/disk_clustered_50.csv
+2026-11-13 04:25:30,064 | INFO    | osim.reporting | chart saved /home/claude/osim_project/outputs/charts/disk_total_movement.png
+2026-11-13 04:25:30,066 | INFO    | osim.analysis | full analysis finished: 15 tables, 15 observations
+2026-11-13 04:25:30,527 | INFO    | osim.main | command: schedule --input data/invalid/bad_processes.json
+2026-11-13 04:25:30,527 | WARNING | osim.main | ValidationError: P1.burst: 0 is below the minimum 1
+2026-11-13 04:25:30,943 | INFO    | osim.main | command: disk --input data/invalid/bad_disk.json
+2026-11-13 04:25:30,943 | WARNING | osim.main | ValidationError: head: 150 exceeds the maximum 99
+2026-11-13 04:25:31,397 | INFO    | osim.main | command: schedule --input data/invalid/corrupt.json
+2026-11-13 04:25:31,397 | WARNING | osim.main | DataFileError: data/invalid/corrupt.json: invalid JSON (Expecting property name enclosed in double quotes at line 1)
+2026-11-13 04:25:31,820 | INFO    | osim.main | command: deadlock --input data/invalid/bad_banker.json
+2026-11-13 04:25:31,821 | WARNING | osim.main | ValidationError: allocation[0]: expected 2 columns, got 3
+2026-11-13 04:25:32,242 | INFO    | osim.main | command: disk --input data/invalid/missing_file.json
+2026-11-13 04:25:32,242 | WARNING | osim.main | DataFileError: input file not found: data/invalid/missing_file.json
+2026-11-13 04:25:32,664 | INFO    | osim.main | command: schedule --quantum 0
+2026-11-13 04:25:32,665 | WARNING | osim.main | ValidationError: time quantum: 0 is below the minimum 1
+2026-11-13 04:25:33,093 | INFO    | osim.main | command: schedule --algo bogus
+2026-11-13 04:25:33,094 | WARNING | osim.main | ValidationError: unknown scheduling algorithm 'bogus' (choose from fcfs, sjf, srtf, priority, priority-p, rr)
+2026-11-13 04:25:33,483 | INFO    | osim.main | command: memory --frames 100
+2026-11-13 04:25:33,483 | WARNING | osim.main | ValidationError: frames: 100 exceeds the maximum 64
+2026-11-13 04:25:33,902 | INFO    | osim.main | command: menu
+2026-11-13 04:25:33,903 | INFO    | osim.app | interactive session started
+2026-11-13 04:25:33,903 | INFO    | osim.app | menu: scheduling option 2
+2026-11-13 04:25:33,903 | WARNING | osim.app | invalid console input '0': time quantum: 0 is below the minimum 1
+2026-11-13 04:25:33,903 | WARNING | osim.app | invalid console input 'xyz': unknown algorithm 'xyz' (choose from fcfs, sjf, srtf, priority, priority-p, rr)
+2026-11-13 04:25:33,903 | INFO    | osim.scheduler | SRTF: 6 processes, avgWT=5.83 avgTAT=11.00
+2026-11-13 04:25:33,903 | INFO    | osim.app | menu: memory option 3
+2026-11-13 04:25:33,904 | INFO    | osim.app | menu: deadlock option 2
+2026-11-13 04:25:33,904 | WARNING | osim.app | invalid console input 'P9': unknown process 'P9' (choose from P0, P1, P2, P3, P4)
+2026-11-13 04:25:33,904 | WARNING | osim.app | invalid console input '1 0': request: expected 3 values, got 2
+2026-11-13 04:25:33,904 | INFO    | osim.deadlock | safety check: SAFE sequence=['P1', 'P3', 'P4', 'P0', 'P2']
+2026-11-13 04:25:33,904 | INFO    | osim.deadlock | request P1 [1, 0, 2] -> GRANTED
+2026-11-13 04:25:33,904 | INFO    | osim.app | menu: storage option 1
+2026-11-13 04:25:33,904 | INFO    | osim.storage | FCFS head=53 requests=8 movement=640
+2026-11-13 04:25:33,904 | INFO    | osim.storage | SSTF head=53 requests=8 movement=236
+2026-11-13 04:25:33,904 | INFO    | osim.storage | SCAN head=53 requests=8 movement=331
+2026-11-13 04:25:33,904 | INFO    | osim.storage | C-SCAN head=53 requests=8 movement=382
+2026-11-13 04:25:33,904 | INFO    | osim.storage | LOOK head=53 requests=8 movement=299
+2026-11-13 04:25:33,904 | INFO    | osim.storage | C-LOOK head=53 requests=8 movement=322
+2026-11-13 04:25:33,920 | INFO    | osim.bridge | bash log_summary.sh  -> rc=0
+2026-11-13 04:25:33,920 | INFO    | osim.app | interactive session ended
+2026-11-13 04:25:34,366 | INFO    | osim.main | command: snapshot
+2026-11-13 04:25:34,392 | INFO    | osim.bridge | bash sysinfo.sh 8 -> rc=0
+2026-11-13 04:25:34,823 | INFO    | osim.main | command: live
+2026-11-13 04:25:34,850 | INFO    | osim.bridge | bash sysinfo.sh 6 -> rc=0
+2026-11-13 04:25:34,851 | INFO    | osim.scheduler | FCFS: 6 processes, avgWT=1.50 avgTAT=2.83
+2026-11-13 04:25:34,851 | INFO    | osim.scheduler | SJF: 6 processes, avgWT=1.50 avgTAT=2.83
+2026-11-13 04:25:34,851 | INFO    | osim.scheduler | SRTF: 6 processes, avgWT=1.50 avgTAT=2.83
+2026-11-13 04:25:34,851 | INFO    | osim.scheduler | Priority-NP: 6 processes, avgWT=1.50 avgTAT=2.83
+2026-11-13 04:25:34,851 | INFO    | osim.scheduler | Priority-P: 6 processes, avgWT=1.50 avgTAT=2.83
+2026-11-13 04:25:34,851 | INFO    | osim.scheduler | RR(q=4): 6 processes, avgWT=1.50 avgTAT=2.83
+2026-11-13 04:25:35,243 | INFO    | osim.main | command: logs
+2026-11-13 04:25:35,256 | INFO    | osim.bridge | bash log_summary.sh  -> rc=0
+2026-11-13 10:40:39,820 | INFO    | osim.main | command: menu
+2026-11-13 10:40:39,821 | INFO    | osim.app | interactive session started
+2026-11-13 10:42:11,750 | INFO    | osim.app | menu: scheduling option 1
+2026-11-13 10:42:26,305 | INFO    | osim.scheduler | FCFS: 6 processes, avgWT=10.50 avgTAT=15.67
+2026-11-13 10:42:26,305 | INFO    | osim.scheduler | SJF: 6 processes, avgWT=7.83 avgTAT=13.00
+2026-11-13 10:42:26,305 | INFO    | osim.scheduler | SRTF: 6 processes, avgWT=5.83 avgTAT=11.00
+2026-11-13 10:42:26,305 | INFO    | osim.scheduler | Priority-NP: 6 processes, avgWT=10.00 avgTAT=15.17
+2026-11-13 10:42:26,305 | INFO    | osim.scheduler | Priority-P: 6 processes, avgWT=8.67 avgTAT=13.83
+2026-11-13 10:42:26,306 | INFO    | osim.scheduler | RR(q=2): 6 processes, avgWT=12.50 avgTAT=17.67
+2026-11-13 10:42:50,819 | INFO    | osim.app | menu: scheduling option 3
+2026-11-13 10:42:57,124 | WARNING | osim.app | invalid console input '2': enter: arrival burst [priority]
+2026-11-13 10:43:02,359 | WARNING | osim.app | invalid console input '1': enter: arrival burst [priority]
+2026-11-13 10:43:31,215 | WARNING | osim.app | invalid console input '9': enter: arrival burst [priority]
+2026-11-13 10:43:32,897 | WARNING | osim.app | invalid console input '4': enter: arrival burst [priority]
+2026-11-13 10:43:33,512 | WARNING | osim.app | invalid console input '32': enter: arrival burst [priority]
+2026-11-13 10:43:33,512 | WARNING | osim.app | ValidationError: too many invalid attempts
+2026-11-13 10:43:45,412 | INFO    | osim.app | menu: memory option 1
+2026-11-13 10:43:48,312 | INFO    | osim.memory | FIFO frames=2 refs=20 faults=15
+2026-11-13 10:43:48,312 | INFO    | osim.memory | LRU frames=2 refs=20 faults=17
+2026-11-13 10:43:48,312 | INFO    | osim.memory | OPT frames=2 refs=20 faults=13
+2026-11-13 10:43:48,312 | INFO    | osim.memory | Clock frames=2 refs=20 faults=15
+2026-11-13 10:44:07,269 | INFO    | osim.app | interactive session ended

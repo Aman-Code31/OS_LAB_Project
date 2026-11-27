@@ -1,0 +1,27 @@
+$ python3 main.py logs
+=== OSim activity log summary: /home/claude/osim_project/outputs/logs/osim.log ===
+Total entries : 175
+
+--- entries by level ---
+  INFO     163
+  WARNING  12
+
+--- entries by module ---
+  osim.analysis      2
+  osim.app           10
+  osim.bridge        3
+  osim.deadlock      16
+  osim.main          28
+  osim.memory        16
+  osim.reporting     23
+  osim.scheduler     47
+  osim.storage       30
+
+--- last 5 warnings/errors ---
+  2026-11-13 04:25:33,483 | WARNING | osim.main | ValidationError: frames: 100 exceeds the maximum 64
+  2026-11-13 04:25:33,903 | WARNING | osim.app | invalid console input '0': time quantum: 0 is below the minimum 1
+  2026-11-13 04:25:33,903 | WARNING | osim.app | invalid console input 'xyz': unknown algorithm 'xyz' (choose from fcfs, sjf, srtf, priority, priority-p, rr)
+  2026-11-13 04:25:33,904 | WARNING | osim.app | invalid console input 'P9': unknown process 'P9' (choose from P0, P1, P2, P3, P4)
+  2026-11-13 04:25:33,904 | WARNING | osim.app | invalid console input '1 0': request: expected 3 values, got 2
+
+[exit code: 0]

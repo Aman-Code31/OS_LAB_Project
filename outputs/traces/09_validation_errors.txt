@@ -1,0 +1,31 @@
+$ python3 main.py schedule --input data/invalid/bad_processes.json
+Error: P1.burst: 0 is below the minimum 1
+[exit code: 2]
+
+$ python3 main.py disk --input data/invalid/bad_disk.json
+Error: head: 150 exceeds the maximum 99
+[exit code: 2]
+
+$ python3 main.py schedule --input data/invalid/corrupt.json
+Error: data/invalid/corrupt.json: invalid JSON (Expecting property name enclosed in double quotes at line 1)
+[exit code: 2]
+
+$ python3 main.py deadlock --input data/invalid/bad_banker.json
+Error: allocation[0]: expected 2 columns, got 3
+[exit code: 2]
+
+$ python3 main.py disk --input data/invalid/missing_file.json
+Error: input file not found: data/invalid/missing_file.json
+[exit code: 2]
+
+$ python3 main.py schedule --quantum 0
+Error: time quantum: 0 is below the minimum 1
+[exit code: 2]
+
+$ python3 main.py schedule --algo bogus
+Error: unknown scheduling algorithm 'bogus' (choose from fcfs, sjf, srtf, priority, priority-p, rr)
+[exit code: 2]
+
+$ python3 main.py memory --frames 100
+Error: frames: 100 exceeds the maximum 64
+[exit code: 2]

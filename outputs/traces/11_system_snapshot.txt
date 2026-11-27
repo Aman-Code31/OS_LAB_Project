@@ -1,0 +1,25 @@
+$ python3 main.py snapshot
+== Live system snapshot (collected by scripts/sysinfo.sh) ==
++-----------------------------+----------------------------+
+| Property                    | Value                      |
++-----------------------------+----------------------------+
+| Host / kernel               | vm / Linux 6.18.44-fc-v445 |
+| CPU cores / load(1m)        | 2 / 0.37                   |
+| Memory total / used (MB)    | 8022 / 475                 |
+| Swap total (MB)             | 0                          |
+| Root disk used / total (GB) | 11.9 / 252.0               |
++-----------------------------+----------------------------+
+Top processes by CPU time
++------+---------------------------------+------+-----------+-------+
+| PID  | Command                         | Nice | Elapsed s | CPU s |
++------+---------------------------------+------+-----------+-------+
+| 191  | claude                          | 0    | 477       | 3     |
+| 1    | process_api                     | 0    | 503       | 0     |
+| 81   | claude                          | 0    | 502       | 0     |
+| 1415 | python3                         | 0    | 0         | 0     |
+| 21   | migration/1                     | 0    | 503       | 0     |
+| 32   | kworker/u8:1-kvfree_rcu_reclaim | 0    | 503       | 0     |
+| 90   | rclone-filestor                 | 0    | 478       | 0     |
+| 105  | sh                              | 0    | 477       | 0     |
++------+---------------------------------+------+-----------+-------+
+[exit code: 0]

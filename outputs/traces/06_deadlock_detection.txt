@@ -1,0 +1,8 @@
+$ python3 main.py deadlock --mode detect
+Scenario: No deadlock (P2 requests nothing)
+  available=[0, 0, 0]
+  RESULT: no deadlock; completion order <P0, P2, P3, P4, P1>
+Scenario: Deadlock (P2 requests one more C)
+  available=[0, 0, 0]
+  RESULT: DEADLOCK among P1, P2, P3, P4
+[exit code: 0]

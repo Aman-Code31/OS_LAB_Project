@@ -1,0 +1,7 @@
+algorithm,total_movement,avg_seek
+FCFS,1250,25.00
+SSTF,249,4.98
+SCAN,285,5.70
+C-SCAN,396,7.92
+LOOK,249,4.98
+C-LOOK,334,6.68

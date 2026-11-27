@@ -1,0 +1,46 @@
+$ python3 main.py memory --mode alloc
+== First-fit ==
++---------+------+---------------+------------+---------------+
+| Process | Size | Placed in     | Part. size | Internal frag |
++---------+------+---------------+------------+---------------+
+| Proc1   | 212  | Partition 2   | 500        | 288           |
+| Proc2   | 417  | Partition 5   | 600        | 183           |
+| Proc3   | 112  | Partition 3   | 200        | 88            |
+| Proc4   | 426  | NOT ALLOCATED | -          | -             |
++---------+------+---------------+------------+---------------+
+Internal frag=559 | External frag=0 | Utilisation=43.6% | Free partitions: 1(100), 4(300)
+
+== Best-fit ==
++---------+------+-------------+------------+---------------+
+| Process | Size | Placed in   | Part. size | Internal frag |
++---------+------+-------------+------------+---------------+
+| Proc1   | 212  | Partition 4 | 300        | 88            |
+| Proc2   | 417  | Partition 2 | 500        | 83            |
+| Proc3   | 112  | Partition 3 | 200        | 88            |
+| Proc4   | 426  | Partition 5 | 600        | 174           |
++---------+------+-------------+------------+---------------+
+Internal frag=433 | External frag=0 | Utilisation=68.6% | Free partitions: 1(100)
+
+== Worst-fit ==
++---------+------+---------------+------------+---------------+
+| Process | Size | Placed in     | Part. size | Internal frag |
++---------+------+---------------+------------+---------------+
+| Proc1   | 212  | Partition 5   | 600        | 388           |
+| Proc2   | 417  | Partition 2   | 500        | 83            |
+| Proc3   | 112  | Partition 4   | 300        | 188           |
+| Proc4   | 426  | NOT ALLOCATED | -          | -             |
++---------+------+---------------+------------+---------------+
+Internal frag=659 | External frag=0 | Utilisation=43.6% | Free partitions: 1(100), 3(200)
+
+== Next-fit ==
++---------+------+---------------+------------+---------------+
+| Process | Size | Placed in     | Part. size | Internal frag |
++---------+------+---------------+------------+---------------+
+| Proc1   | 212  | Partition 2   | 500        | 288           |
+| Proc2   | 417  | Partition 5   | 600        | 183           |
+| Proc3   | 112  | Partition 3   | 200        | 88            |
+| Proc4   | 426  | NOT ALLOCATED | -          | -             |
++---------+------+---------------+------------+---------------+
+Internal frag=559 | External frag=0 | Utilisation=43.6% | Free partitions: 1(100), 4(300)
+
+[exit code: 0]

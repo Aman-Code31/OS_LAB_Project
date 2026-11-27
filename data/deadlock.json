@@ -1,0 +1,27 @@
+{
+  "banker": {
+    "pids": ["P0","P1","P2","P3","P4"],
+    "resources": ["A","B","C"],
+    "available": [3,3,2],
+    "allocation": [[0,1,0],[2,0,0],[3,0,2],[2,1,1],[0,0,2]],
+    "max":        [[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]],
+    "requests": [
+      {"pid": "P1", "request": [1,0,2]},
+      {"pid": "P4", "request": [3,3,0]},
+      {"pid": "P2", "request": [6,0,0]},
+      {"pid": "P0", "request": [8,0,0]}
+    ]
+  },
+  "detection_scenarios": [
+    {"name": "No deadlock (P2 requests nothing)",
+     "pids": ["P0","P1","P2","P3","P4"], "resources": ["A","B","C"],
+     "available": [0,0,0],
+     "allocation": [[0,1,0],[2,0,0],[3,0,3],[2,1,1],[0,0,2]],
+     "request":    [[0,0,0],[2,0,2],[0,0,0],[1,0,0],[0,0,2]]},
+    {"name": "Deadlock (P2 requests one more C)",
+     "pids": ["P0","P1","P2","P3","P4"], "resources": ["A","B","C"],
+     "available": [0,0,0],
+     "allocation": [[0,1,0],[2,0,0],[3,0,3],[2,1,1],[0,0,2]],
+     "request":    [[0,0,0],[2,0,2],[0,0,1],[1,0,0],[0,0,2]]}
+  ]
+}
